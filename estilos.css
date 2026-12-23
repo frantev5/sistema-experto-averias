@@ -1,0 +1,134 @@
+:root {
+  --fondo: #090d0b;
+  --ambar: #ffb238;
+  --texto: #eef2ec;
+  --suave: #b4c0b6;
+  --linea: #2b362f;
+  --salida: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+::selection { background: var(--ambar); color: var(--fondo); }
+[data-testid="stHeader"] { background: transparent; }
+[data-testid="stMainBlockContainer"] { max-width: 76rem; padding-top: 1.5rem; padding-bottom: 4rem; }
+h1, h2, h3 { font-stretch: 125%; text-wrap: balance; }
+[data-testid="stMarkdownContainer"] p, [data-testid="stMarkdownContainer"] li { max-width: 68ch; }
+[data-testid="stProgress"] p { font-variant-numeric: tabular-nums; }
+
+/* Portada */
+.portada {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  min-height: clamp(20rem, 48vh, 30rem);
+  padding: 2.5rem;
+  border-radius: 0.375rem;
+  overflow: hidden;
+  background: url("app/static/portada.webp") 70% 50% / cover no-repeat;
+}
+.portada::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgb(9 13 11 / 0.85), rgb(9 13 11 / 0.35) 45%, transparent 65%);
+}
+.portada > div { position: relative; z-index: 1; max-width: 29rem; }
+.portada h1 { margin: 0; padding: 0; font-size: 3.25rem; line-height: 1.02; font-weight: 750; letter-spacing: -0.025em; }
+.portada p { margin: 1rem 0 0; font-size: 1.125rem; line-height: 1.5; color: var(--texto); }
+
+/* Tarjetas de problema: 3 arriba y 4 debajo */
+.st-key-problemas { display: grid; grid-template-columns: repeat(12, 1fr); gap: 0.75rem; }
+.st-key-problemas > * { grid-column: span 3; width: 100% !important; min-width: 0; }
+.st-key-problemas > *:nth-child(-n + 3) { grid-column: span 4; }
+.st-key-problemas button {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-start;
+  width: 100%;
+  height: 13rem;
+  padding: 1rem 1.125rem;
+  overflow: hidden;
+  isolation: isolate;
+  border: 1px solid var(--linea);
+  background: var(--fondo);
+  text-align: left;
+}
+.st-key-problemas > *:nth-child(-n + 3) button { height: 16rem; }
+.st-key-problemas button::before, .st-key-problemas button::after { content: ""; position: absolute; inset: 0; z-index: -1; }
+.st-key-problemas button::before {
+  background: var(--foto) center / cover no-repeat;
+  transition: transform 450ms var(--salida), filter 250ms var(--salida);
+}
+.st-key-problemas button::after { background: linear-gradient(0deg, rgb(9 13 11 / 0.92), rgb(9 13 11 / 0.35) 45%, transparent 70%); }
+.st-key-problemas button p { font-size: 1.125rem; font-weight: 650; font-stretch: 112%; line-height: 1.25; color: var(--texto); }
+.st-key-problemas button:active { border-color: var(--ambar); }
+@media (hover: hover) {
+  .st-key-problemas button:hover { border-color: var(--ambar); }
+  .st-key-problemas button:hover::before { transform: scale(1.05); filter: brightness(1.2); }
+}
+button:focus-visible { outline: 2px solid var(--ambar) !important; outline-offset: 2px; }
+
+.st-key-opcion-problema-no_arranca-100 { --foto: url("app/static/no_arranca.webp"); }
+.st-key-opcion-problema-se_calienta-100 { --foto: url("app/static/se_calienta.webp"); }
+.st-key-opcion-problema-humo-100 { --foto: url("app/static/humo.webp"); }
+.st-key-opcion-problema-tirones-100 { --foto: url("app/static/tirones.webp"); }
+.st-key-opcion-problema-frenos-100 { --foto: url("app/static/frenos.webp"); }
+.st-key-opcion-problema-ruedas-100 { --foto: url("app/static/ruedas.webp"); }
+.st-key-opcion-problema-testigo-100 { --foto: url("app/static/testigo.webp"); }
+
+[class*="st-key-opcion-"] button > *, [class*="st-key-opcion-"] button > * > * { width: 100%; justify-content: flex-start; text-align: left; }
+
+/* Esquemas: en pantallas estrechas se desplazan de lado para que se lean */
+[class*="st-key-esquema-"] { overflow-x: auto; }
+
+/* Consulta: foto a un lado, pregunta al otro */
+.foto {
+  position: relative;
+  height: 34rem;
+  border-radius: 0.375rem;
+  background-position: center;
+  background-size: cover;
+  overflow: hidden;
+}
+.foto::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgb(9 13 11 / 0.9), transparent 45%); }
+.foto p { position: absolute; z-index: 1; left: 1.5rem; right: 1.5rem; bottom: 1.25rem; margin: 0; font-size: 1.375rem; font-weight: 650; font-stretch: 118%; line-height: 1.2; }
+
+[class*="st-key-opcion-"]:not([class*="st-key-opcion-problema"]) button {
+  justify-content: flex-start;
+  min-height: 3.25rem;
+  padding-inline: 1.125rem;
+  background: #141b17;
+  transition: border-color 150ms var(--salida), background-color 150ms var(--salida);
+}
+[class*="st-key-opcion-"]:not([class*="st-key-opcion-problema"]) button p { font-size: 1.0625rem; }
+[class*="st-key-opcion-"]:not([class*="st-key-opcion-problema"]) button:active { background: #26322b; }
+@media (hover: hover) {
+  [class*="st-key-opcion-"]:not([class*="st-key-opcion-problema"]) button:hover { background: #1d2721; border-color: var(--ambar); color: var(--texto); }
+}
+button[kind="primary"], button[kind="primary"] p { color: #1b1200 !important; font-weight: 650; }
+
+@media (max-width: 64rem) {
+  .st-key-problemas > *, .st-key-problemas > *:nth-child(-n + 3) { grid-column: span 6; }
+  .st-key-problemas > *:first-child { grid-column: 1 / -1; }
+}
+@media (max-width: 52rem) {
+  .portada { min-height: 29rem; background: var(--fondo) url("app/static/portada.webp") 74% 0 / auto 78% no-repeat; }
+  .portada::after { background: linear-gradient(0deg, var(--fondo) 24%, rgb(9 13 11 / 0.35) 48%, transparent 65%); }
+  .portada > div { max-width: 34rem; }
+}
+@media (max-width: 40rem) {
+  .portada { min-height: 25rem; padding: 1.25rem; }
+  .portada h1 { font-size: 2.25rem; }
+  .portada p { font-size: 1rem; }
+  .st-key-problemas button, .st-key-problemas > *:nth-child(-n + 3) button { height: 9.5rem; padding: 0.75rem; }
+  .st-key-problemas button p { font-size: 1rem; }
+  h2 { font-size: 1.625rem !important; }
+  [data-testid="stColumn"]:has(.foto) { margin-bottom: -1.5rem; }
+  :is(.st-key-esquema-funcionamiento, .st-key-esquema-mapa) :is([data-testid="stGraphVizChart"], svg) { min-width: 44rem; }
+  .foto { height: 9rem; }
+  .foto p { left: 1rem; bottom: 0.75rem; font-size: 1.125rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .st-key-problemas button::before { transition: none; }
+  .st-key-problemas button:hover::before { transform: none; }
+}

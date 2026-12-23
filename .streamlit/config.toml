@@ -1,0 +1,19 @@
+[theme]
+base = "dark"
+font = "Archivo:https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap"
+primaryColor = "#ffb238"
+backgroundColor = "#090d0b"
+secondaryBackgroundColor = "#141b17"
+textColor = "#eef2ec"
+linkColor = "#ffc566"
+borderColor = "#2b362f"
+baseRadius = "0.375rem"
+
+[server]
+enableStaticServing = true
+
+[client]
+toolbarMode = "minimal"
+
+[browser]
+gatherUsageStats = false
